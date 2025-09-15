@@ -919,15 +919,16 @@ def write_idea_scheme(filename):
     removeNoneAttrib(tree.getroot())
     tree.write(filename)
 
-if len(sys.argv) != 3:
-    print('Usage: colorSchemeTool <TextMate scheme> <IDEA/PyCharm/RubyMine scheme>')
-    exit(1)
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        print('Usage: colorSchemeTool <TextMate scheme> <IDEA/PyCharm/RubyMine scheme>')
+        exit(1)
 
-all_settings, used_scopes = load_textmate_scheme(sys.argv[1])
-write_idea_scheme(sys.argv[2])
+    all_settings, used_scopes = load_textmate_scheme(sys.argv[1])
+    write_idea_scheme(sys.argv[2])
 
-for setting in all_settings:
-    scope = setting.get('scope', None)
-    if scope and not scope in used_scopes:
-        print("Unused scope: " + scope)
+    for setting in all_settings:
+        scope = setting.get('scope', None)
+        if scope and not scope in used_scopes:
+            print("Unused scope: " + scope)
 
